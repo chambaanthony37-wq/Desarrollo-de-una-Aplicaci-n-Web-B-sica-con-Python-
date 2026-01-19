@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Gestor de Tareas</title>
+    <link rel="stylesheet" href="{% static 'tareas/estilos.css' %}">
+</head>
+<body>
+    <nav style="padding: 20px; text-align: center; background: none;">
+    <a href="{% url 'lista_tareas' %}" style="background: #007bff; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold;">Inicio</a>
+    
+    <a href="{% url 'lista_tareas' %}" style="background: #ff991d; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-left: 10px;">Lista de Tareas</a>
+    
+    <a href="{% url 'crear_tarea' %}" style="background: #28a745; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-left: 10px;">+ Nueva Tarea</a>
+</nav>
+    <hr>
+    {% block contenido %}{% endblock %}
+</body>
+</html>

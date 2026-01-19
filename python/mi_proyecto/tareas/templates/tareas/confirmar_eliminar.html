@@ -1,0 +1,9 @@
+{% extends 'tareas/base.html' %}
+{% block contenido %}
+    <h2>¿Seguro que quieres borrar "{{ tarea.titulo }}"?</h2>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background:red; color:white;">Sí, eliminar</button>
+        <a href="{% url 'lista_tareas' %}">Cancelar</a>
+    </form>
+{% endblock %}

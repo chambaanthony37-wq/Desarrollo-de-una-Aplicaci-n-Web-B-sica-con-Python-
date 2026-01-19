@@ -1,0 +1,19 @@
+{% extends 'tareas/base.html' %}
+
+{% block contenido %}
+    <h2>Mis Tareas</h2>
+    <hr>
+    <ul>
+        {% for tarea in tareas %}
+            <li>
+                <strong>{{ tarea.titulo }}</strong> - {{ tarea.estado }}
+                <p>{{ tarea.descripcion }}</p>
+                <p><small>Creada el: {{ tarea.fecha_creacion|date:"d/m/Y H:i" }}</small></p>
+                <a href="{% url 'editar_tarea' tarea.id %}">Editar</a> | 
+                <a href="{% url 'eliminar_tarea' tarea.id %}" style="color: red;">Eliminar</a>
+            </li>
+        {% empty %}
+            <li>No hay tareas todavía.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
